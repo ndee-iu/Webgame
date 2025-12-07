@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>FeelWell — Enhanced (Auth Added)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --bg-grad: linear-gradient(135deg, #eef2ff 0%, #fff7f3 100%);
+        --card: #ffffff;
+        --muted: #667085;
+        --accent: #7c3aed;
+        --accent-2: #06b6d4;
+        --glass: rgba(255, 255, 255, 0.6);
+        --radius: 14px;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: Inter, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg-grad);
+        color: #081126;
+        display: flex;
+        align-items: start;
+        justify-content: center;
+        padding: 28px;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 1300px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 8px 30px rgba(124, 58, 237, 0.18);
+      }
+      .title {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .subtitle {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 18px;
+      }
+      @media (max-width: 980px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .rightCol {
+          order: 2;
+        }
+        .leftCol {
+          order: 1;
+        }
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .avatar-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: transform 0.18s, box-shadow 0.18s;
+      }
+      .avatar:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+      }
+      .avatar.selected {
+        outline: 3px solid rgba(124, 58, 237, 0.12);
+        box-shadow: 0 12px 30px rgba(99, 102, 241, 0.08);
+      }
+      .color-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .color-swatch {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: transform 0.15s;
+      }
+      .color-swatch:hover {
+        transform: translateY(-3px);
+      }
+      .color-swatch.selected {
+        outline: 3px solid rgba(0, 0, 0, 0.06);
+      }
+      .emotions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .emotion {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fff, #fbfbff);
+        cursor: pointer;
+        border: 1px solid #f0f0fb;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-width: 160px;
+        transition: transform 0.18s, box-shadow 0.18s;
+      }
+      .emotion:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(2, 6, 23, 0.06);
+      }
+      .emotion.selected {
+        background: linear-gradient(90deg, #eef2ff, #fff7ed);
+        border-color: #e6e6ff;
+        box-shadow: 0 16px 40px rgba(99, 102, 241, 0.06);
+      }
+      .stage {
+        min-height: 360px;
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.8),
+          rgba(255, 255, 255, 0.95)
+        );
+        backdrop-filter: blur(6px);
+      }
+      .character {
+        width: 160px;
+        height: 160px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        transition: transform 0.4s;
+      }
+      .item {
+        font-size: 44px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      button {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.12);
+      }
+      .btn-ghost {
+        background: #f3f4f6;
+      }
+      .notice {
+        margin-top: 12px;
+        color: #374151;
+        background: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px dashed #e6e6e6;
+      }
+      .task-input {
+        width: 100%;
+        padding: 18px;
+        border-radius: 10px;
+        border: 1px solid #eef2ff;
+        margin-top: 8px;
+      }
+      .header-stats {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .stat-bubble {
+        background: linear-gradient(90deg, #fff, #f7fbff);
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(2, 6, 23, 0.04);
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      .table th,
+      .table td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 13px;
+      }
+      .footer {
+        margin-top: 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* overlays & modals */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.35);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9998;
+      }
+      .modal {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        max-width: 720px;
+        width: 92%;
+        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.25);
+      }
+      .modal h3 {
+        margin-top: 0;
+      }
+      .spam-warning {
+        display: none;
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        z-index: 10000;
+        background: #fff3f3;
+        color: #b91c1c;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid #fca5a5;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Healthy AI widget */
+      #healthyAIWidget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 320px;
+        font-size: 14px;
+        z-index: 9999;
+      }
+      #healthyAIHeader {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: white;
+        padding: 10px;
+        border-radius: 10px 10px 0 0;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #healthyAIBody {
+        background: white;
+        border: 1px solid #eee;
+        display: none;
+        flex-direction: column;
+        height: 360px;
+        border-radius: 0 0 10px 10px;
+        overflow: hidden;
+      }
+      #healthyAIChat {
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+      }
+      .healthyAIMessage {
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      .healthyAIMessage.user {
+        text-align: right;
+        color: #2563eb;
+      }
+      .healthyAIMessage.ai {
+        text-align: left;
+        color: #374151;
+      }
+      #healthyAIInputArea {
+        display: flex;
+        border-top: 1px solid #ddd;
+        padding: 8px;
+      }
+      #healthyAIInput {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+      }
+      #healthyAISend {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: white;
+        border: 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        margin-left: 8px;
+        cursor: pointer;
+      }
+
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* auth small */
+      .auth-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .muted-link {
+        color: var(--accent);
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">FW</div>
+          <div>
+            <div class="title">FeelWell — Enhanced</div>
+            <div class="subtitle">Ứng dụng thực hành cảm xúc (Demo)</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="stat-bubble">
+            <strong id="scoreDisplay">0</strong> điểm
+          </div>
+          <div class="stat-bubble" id="userBubble">Khách</div>
+          <div
+            id="authActions"
+            style="display: flex; gap: 8px; align-items: center"
+          >
+            <button class="btn-ghost" id="btnLoginOpen">Đăng nhập</button>
+            <button class="btn-primary" id="btnRegisterOpen">Đăng ký</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="contentArea"></div>
+
+      <div class="footer card">
+        Ghi chú: Ứng dụng minh họa — không thay thế trị liệu chuyên nghiệp. ©
+        2025 MOUSE
+      </div>
+    </div>
+
+    <!-- Emotion picker overlay -->
+    <div
+      id="emotionOverlay"
+      class="overlay"
+      onclick="closeEmotionOverlay(event)"
+    >
+      <div class="modal" onclick="event.stopPropagation()">
+        <h3>Chọn / chỉnh cảm xúc</h3>
+        <div class="small">
+          Chọn cảm xúc hiện tại hoặc đổi sang cảm xúc khác
+        </div>
+        <div
+          id="overlayEmotionList"
+          class="emotions"
+          style="margin-top: 12px"
+        ></div>
+        <div style="margin-top: 12px; text-align: right">
+          <button class="btn-ghost" onclick="closeEmotionOverlay()">Huỷ</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="spamWarning" class="spam-warning">
+      Bạn hãy nghiêm túc viết ra cảm xúc của mình
+    </div>
+
+    <!-- Healthy AI widget -->
+    <div id="healthyAIWidget">
+      <div id="healthyAIHeader">
+        💬 Healthy AI <span id="healthyAIClose">×</span>
+      </div>
+      <div id="healthyAIBody">
+        <div id="healthyAIChat"></div>
+        <div id="healthyAIInputArea">
+          <input
+            id="healthyAIInput"
+            placeholder="Nhập tin nhắn..."
+            type="text"
+          />
+          <button id="healthyAISend">Gửi</button>
+
+          <button id="healthyAISend">Gửi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authOverlay" class="overlay" onclick="closeAuthModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div id="authContent">
+          <h3 id="authTitle">Đăng nhập</h3>
+          <div id="authForms">
+            <!-- Login form -->
+            <div id="loginForm">
+              <label>Username / Email</label>
+              <input
+                id="loginUsername"
+                class="task-input"
+                placeholder="Tên hoặc email"
+              />
+              <label style="margin-top: 8px">Mật khẩu</label>
+              <input
+                id="loginPassword"
+                type="password"
+                class="task-input"
+                placeholder="Mật khẩu"
+              />
+              <div class="auth-row">
+                <button class="btn-primary" id="loginSubmit">Đăng nhập</button>
+                <button class="btn-ghost" id="loginGuest">
+                  Tiếp tục với Guest
+                </button>
+                <div style="margin-left: auto">
+                  <span class="muted-link" id="showRegisterLink"
+                    >Chưa có tài khoản? Đăng ký</span
+                  >
+                </div>
+              </div>
+              <div
+                id="loginError"
+                class="small"
+                style="color: #b91c1c; margin-top: 8px; display: none"
+              ></div>
+            </div>
+
+            <!-- Register form -->
+            <div id="registerForm" style="display: none">
+              <label>Username (unique)</label>
+              <input
+                id="regUsername"
+                class="task-input"
+                placeholder="Tên đăng nhập"
+              />
+              <label style="margin-top: 8px">Mật khẩu (>=6 ký tự)</label>
+              <input
+                id="regPassword"
+                type="password"
+                class="task-input"
+                placeholder="Mật khẩu"
+              />
+              <label style="margin-top: 8px">Nhập lại mật khẩu</label>
+              <input
+                id="regPassword2"
+                type="password"
+                class="task-input"
+                placeholder="Nhập lại mật khẩu"
+              />
+              <div class="auth-row">
+                <button class="btn-primary" id="regSubmit">Đăng ký</button>
+                <button class="btn-ghost" id="regCancel">Huỷ</button>
+                <div style="margin-left: auto">
+                  <span class="muted-link" id="showLoginLink"
+                    >Đã có tài khoản? Đăng nhập</span
+                  >
+                </div>
+              </div>
+              <div
+                id="regError"
+                class="small"
+                style="color: #b91c1c; margin-top: 8px; display: none"
+              ></div>
+              <div
+                id="regSuccess"
+                class="small"
+                style="color: #16a34a; margin-top: 8px; display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /*************************
+       * Data & initial state
+       *************************/
+      const EMOTIONS = [
+        {
+          id: "sad",
+          label: "Buồn",
+          emoji: "☔",
+          items: ["🌧", "💧"],
+          tasks: [
+            {
+              type: "text",
+              desc: "Viết cảm xúc ra giấy",
+              placeholder: "Ghi cảm xúc...",
+              points: 8,
+            },
+            { type: "action", desc: "Đi bộ nhẹ ngoài trời", points: 6 },
+            { type: "audio", desc: "Nghe nhạc nâng mood", secs: 60, points: 5 },
+          ],
+        },
+        {
+          id: "lonely",
+          label: "Cô đơn",
+          emoji: "🌙",
+          items: ["🌌", "💭"],
+          tasks: [
+            {
+              type: "call",
+              desc: "Gọi điện/nói chuyện với bạn thân hoặc gia đình",
+              points: 10,
+            },
+            { type: "action", desc: "Tham gia nhóm sở thích", points: 8 },
+          ],
+        },
+        {
+          id: "angry",
+          label: "Giận dữ",
+          emoji: "⚡",
+          items: ["🌩", "🥊"],
+          tasks: [
+            { type: "timer", desc: "Hít thở sâu 4-7-8", secs: 60, points: 6 },
+            { type: "active", desc: "Tập thể dục mạnh", secs: 60, points: 10 },
+            {
+              type: "text",
+              desc: "Viết 'thư xả' rồi xé",
+              placeholder: "Ghi nội dung...",
+              points: 8,
+            },
+          ],
+        },
+        {
+          id: "fear",
+          label: "Sợ hãi",
+          emoji: "🌑",
+          items: ["😨", "👻"],
+          tasks: [
+            {
+              type: "text",
+              desc: "Viết ra điều mình sợ + cách đối phó",
+              placeholder: "Điều mình sợ...",
+              points: 8,
+            },
+            { type: "action", desc: "Bắt đầu với bước nhỏ", points: 6 },
+            { type: "mindful", desc: "Tập grounding 5-4-3-2-1", points: 7 },
+          ],
+        },
+        {
+          id: "anxious",
+          label: "Lo lắng",
+          emoji: "🌊",
+          items: ["🌫", "💦"],
+          tasks: [
+            { type: "mindful", desc: "Thiền chánh niệm", points: 8 },
+            { type: "avoid", desc: "Hạn chế caffeine", points: 4 },
+            {
+              type: "text",
+              desc: "Phân nhỏ việc cần làm",
+              placeholder: "Các bước nhỏ...",
+              points: 7,
+            },
+          ],
+        },
+        {
+          id: "surprise",
+          label: "Ngạc nhiên",
+          emoji: "💡",
+          items: ["✨", "🎇"],
+          tasks: [
+            {
+              type: "text",
+              desc: "Lưu lại kỷ niệm (nếu tích cực)",
+              placeholder: "Mô tả kỷ niệm...",
+              points: 6,
+            },
+            {
+              type: "mindful",
+              desc: "Hít thở và đánh giá tình huống (nếu tiêu cực)",
+              points: 5,
+            },
+          ],
+        },
+        {
+          id: "focus",
+          label: "Tập trung",
+          emoji: "📸",
+          items: ["📝", "⌛"],
+          tasks: [
+            {
+              type: "timer",
+              desc: "Đặt mục tiêu 25 phút (Pomodoro)",
+              secs: 1500,
+              points: 12,
+            },
+            { type: "avoid", desc: "Tránh đa nhiệm", points: 6 },
+          ],
+        },
+        {
+          id: "thoughtful",
+          label: "Suy tư",
+          emoji: "🏞",
+          items: ["📓", "🖋"],
+          tasks: [
+            {
+              type: "text",
+              desc: "Viết nhật ký suy nghĩ",
+              placeholder: "Suy nghĩ của bạn...",
+              points: 8,
+            },
+            { type: "action", desc: "Đi dạo yên tĩnh", points: 6 },
+          ],
+        },
+        {
+          id: "anticipation",
+          label: "Chờ đợi",
+          emoji: "⛵",
+          items: ["🕰", "🎯"],
+          tasks: [
+            { type: "prepare", desc: "Chuẩn bị kỹ cho sự kiện", points: 8 },
+            {
+              type: "action",
+              desc: "Phân tán sự chú ý bằng hoạt động nhẹ",
+              points: 6,
+            },
+          ],
+        },
+      ];
+
+      const HEALTHY_AI_QA = [
+        {
+          keywords: ["stress", "căng thẳng"],
+          answer: "Dành 5 phút thở sâu hoặc nghe nhạc thư giãn.",
+        },
+        {
+          keywords: ["buồn", "sad"],
+          answer:
+            "Viết ra điều khiến bạn buồn, hoặc thử nghe một câu chuyện nhẹ.",
+        },
+        {
+          keywords: ["lo lắng", "anxiety"],
+          answer: "Phân nhỏ nhiệm vụ và hít thở sâu 4-4-6.",
+        },
+      ];
+      const HEALTHY_AI_EMOTION_DATA = [
+        {
+          emotion: "buồn sâu",
+          keywords: [
+            "buồn quá",
+            "mất động lực",
+            "không muốn làm gì",
+            "chán nản",
+          ],
+          responses: [
+            "Mình nghe bạn nói thế mình thấy bạn đã chịu đựng khá nhiều rồi. Điều gì khiến bạn mất động lực gần đây?",
+            "Không phải lúc nào bạn cũng phải mạnh mẽ. Bạn có muốn kể rõ hơn điều khiến bạn buồn không?",
+            "Bạn đã cố gắng nhiều hơn bạn nghĩ đấy. Hãy cho bản thân một chút thời gian nghỉ.",
+          ],
+          techniques: ["journal", "breathing", "self-compassion"],
+        },
+        {
+          emotion: "lo âu",
+          keywords: ["lo quá", "hoảng", "sợ", "bồn chồn", "anxiety"],
+          responses: [
+            "Hãy thử hít thật sâu 4 giây và thở ra 6 giây bạn nhé.",
+            "Bạn có thể cho mình biết điều bạn đang lo nhất lúc này không?",
+            "Cảm giác này sẽ trôi qua, chúng ta có thể vượt qua nó cùng nhau.",
+          ],
+          techniques: ["grounding", "breathing"],
+        },
+        {
+          emotion: "tự ti",
+          keywords: ["kém cỏi", "thất bại", "không đủ giỏi", "tự trách"],
+          responses: [
+            "Cảm giác tự ti thường đến khi bạn đang áp lực. Điều gì khiến bạn nghĩ rằng bạn không đủ tốt?",
+            "Đôi khi suy nghĩ tự trách không phản ánh sự thật. Bạn đã làm tốt điều gì gần đây?",
+          ],
+          techniques: ["cbt_reframe", "self-esteem"],
+        },
+        {
+          emotion: "tổn thương",
+          keywords: ["bị phản bội", "xúc phạm", "tổn thương", "bị đau lòng"],
+          responses: [
+            "Mình rất tiếc khi bạn phải trải qua điều đó. Cảm xúc của bạn là hoàn toàn hợp lý.",
+            "Điều gì khiến bạn cảm thấy tổn thương nhất trong chuyện này?",
+          ],
+          techniques: ["validation", "narrative"],
+        },
+      ];
+
+      const cheerUpStories = [
+        "Một chiếc ô cho người lạ dưới mưa — hành động nhỏ, niềm vui lớn.",
+        "Một chú chó mang dép cho chủ khiến mọi người cười.",
+      ];
+
+      const stateKey = "feelwell_full_v2_enhanced";
+      let state = {
+        avatarIndex: 0,
+        color: "#FFD6E0",
+        name: "",
+        emotion: null,
+        history: [],
+        score: 0,
+        loggedInUser: null,
+        tempTaskIndex: undefined,
+        tempEmotionId: undefined,
+      };
+
+      // user storage key: mapping username => { passwordHash, createdAt, displayName }
+      const USERS_KEY = "feelwell_users_v1";
+
+      function loadState() {
+        const s = localStorage.getItem(stateKey);
+        if (s) state = Object.assign(state, JSON.parse(s));
+      }
+      function saveState() {
+        localStorage.setItem(stateKey, JSON.stringify(state));
+        updateUI();
+      }
+
+      /* ---------------------------
+         Authentication helpers (client-side)
+         - Passwords hashed with SHA-256 (Web Crypto)
+         - Users stored in localStorage under USERS_KEY
+         --------------------------- */
+      async function sha256Hex(str) {
+        const enc = new TextEncoder();
+        const data = enc.encode(str);
+        const hash = await crypto.subtle.digest("SHA-256", data);
+        const arr = Array.from(new Uint8Array(hash));
+        return arr.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function getUsers() {
+        try {
+          return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+      function setUsers(u) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(u));
+      }
+
+      async function registerUser(username, password) {
+        username = (username || "").trim();
+        if (!username) throw new Error("Username không được rỗng.");
+        if ((password || "").length < 6)
+          throw new Error("Mật khẩu phải ≥ 6 ký tự.");
+        const users = getUsers();
+        if (users[username]) throw new Error("Username đã tồn tại.");
+        const hash = await sha256Hex(password);
+        users[username] = {
+          passwordHash: hash,
+          createdAt: new Date().toISOString(),
+          displayName: username,
+        };
+        setUsers(users);
+        return true;
+      }
+
+      async function loginUser(username, password) {
+        username = (username || "").trim();
+        const users = getUsers();
+        if (!users[username]) throw new Error("Tài khoản không tồn tại.");
+        const hash = await sha256Hex(password);
+        if (hash !== users[username].passwordHash)
+          throw new Error("Sai mật khẩu.");
+        // success
+        return users[username];
+      }
+
+      function persistLogin(username) {
+        state.loggedInUser = username;
+        saveState();
+        // update UI shows logout
+        renderAuthButtons();
+      }
+
+      function logout() {
+        if (confirm("Bạn có chắc muốn đăng xuất?")) {
+          // reset điểm
+          state.score = 0;
+
+          // Nếu muốn xóa luôn lịch sử khi đăng xuất thì bật dòng dưới:
+          // state.history = [];
+
+          state.loggedInUser = null;
+
+          saveState();
+          renderAuthButtons();
+          render();
+        }
+      }
+
+      /* ---------------------------
+         Auth modal UI interactions
+         --------------------------- */
+      const authOverlay = document.getElementById("authOverlay");
+      const btnLoginOpen = document.getElementById("btnLoginOpen");
+      const btnRegisterOpen = document.getElementById("btnRegisterOpen");
+
+      btnLoginOpen.addEventListener("click", () => openAuthModal("login"));
+      btnRegisterOpen.addEventListener("click", () =>
+        openAuthModal("register")
+      );
+      document
+        .getElementById("showRegisterLink")
+        .addEventListener("click", () => openAuthModal("register"));
+      document
+        .getElementById("showLoginLink")
+        .addEventListener("click", () => openAuthModal("login"));
+      document.getElementById("loginGuest").addEventListener("click", () => {
+        persistLogin("Guest");
+        closeAuthModal();
+      });
+
+      document
+        .getElementById("regCancel")
+        .addEventListener("click", () => openAuthModal("login"));
+
+      document
+        .getElementById("loginSubmit")
+        .addEventListener("click", async () => {
+          const u = document.getElementById("loginUsername").value;
+          const p = document.getElementById("loginPassword").value;
+          const err = document.getElementById("loginError");
+          err.style.display = "none";
+          try {
+            const user = await loginUser(u, p);
+            persistLogin(u);
+            // prefill state.name from user displayName if empty
+            if (!state.name) state.name = user.displayName || u;
+            saveState();
+            closeAuthModal();
+            alert("Đăng nhập thành công: " + u);
+          } catch (e) {
+            err.innerText = e.message || "Đăng nhập thất bại";
+            err.style.display = "block";
+          }
+        });
+
+      document
+        .getElementById("regSubmit")
+        .addEventListener("click", async () => {
+          const u = document.getElementById("regUsername").value;
+          const p = document.getElementById("regPassword").value;
+          const p2 = document.getElementById("regPassword2").value;
+          const err = document.getElementById("regError");
+          const succ = document.getElementById("regSuccess");
+          err.style.display = "none";
+          succ.style.display = "none";
+          try {
+            if (p !== p2) throw new Error("Mật khẩu nhập lại không khớp.");
+            await registerUser(u, p);
+            succ.innerText =
+              "Đăng ký thành công. Bạn sẽ được đăng nhập tự động.";
+            succ.style.display = "block";
+            // auto-login
+            persistLogin(u);
+            state.name = u;
+            saveState();
+            setTimeout(() => {
+              closeAuthModal();
+              alert("Đã đăng ký và đăng nhập: " + u);
+            }, 700);
+          } catch (e) {
+            err.innerText = e.message || "Đăng ký thất bại";
+            err.style.display = "block";
+          }
+        });
+
+      function openAuthModal(mode = "login") {
+        document.getElementById("authOverlay").style.display = "flex";
+        document.getElementById("loginForm").style.display =
+          mode === "login" ? "block" : "none";
+        document.getElementById("registerForm").style.display =
+          mode === "register" ? "block" : "none";
+        document.getElementById("authTitle").innerText =
+          mode === "login" ? "Đăng nhập" : "Đăng ký";
+        // clear errors
+        document.getElementById("loginError").style.display = "none";
+        document.getElementById("regError").style.display = "none";
+        document.getElementById("regSuccess").style.display = "none";
+      }
+      function closeAuthModal(evt) {
+        if (evt && evt.target && evt.target.id === "authOverlay") {
+          // clicked backdrop
+        }
+        document.getElementById("authOverlay").style.display = "none";
+      }
+
+      function renderAuthButtons() {
+        const actions = document.getElementById("authActions");
+        actions.innerHTML = "";
+        if (state.loggedInUser) {
+          const name = document.createElement("div");
+          name.className = "small";
+          name.style.marginRight = "8px";
+          name.innerHTML = `<strong>${escapeHtml(state.loggedInUser)}</strong>`;
+          const btn = document.createElement("button");
+          btn.className = "btn-ghost";
+          btn.innerText = "Đăng xuất";
+          btn.onclick = logout;
+          actions.appendChild(name);
+          actions.appendChild(btn);
+        } else {
+          const login = document.createElement("button");
+          login.className = "btn-ghost";
+          login.id = "btnLoginOpen2";
+          login.innerText = "Đăng nhập";
+          login.onclick = () => openAuthModal("login");
+          const reg = document.createElement("button");
+          reg.className = "btn-primary";
+          reg.id = "btnRegisterOpen2";
+          reg.innerText = "Đăng ký";
+          reg.onclick = () => openAuthModal("register");
+          actions.appendChild(login);
+          actions.appendChild(reg);
+        }
+        document.getElementById("userBubble").innerText =
+          state.loggedInUser || "Khách";
+      }
+
+      /* ---------------------------
+         Utilities & UI core (rest of app)
+         --------------------------- */
+      function escapeHtml(s) {
+        if (!s) return "";
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateUI() {
+        document.getElementById("scoreDisplay").innerText = state.score || 0;
+        document.getElementById("userBubble").innerText =
+          state.loggedInUser || "Khách";
+        renderAuthButtons();
+      }
+
+      function sampleRandom(arr, n) {
+        const out = [];
+        const clone = arr.slice();
+        while (out.length < n && clone.length) {
+          const i = Math.floor(Math.random() * clone.length);
+          out.push(clone.splice(i, 1)[0]);
+        }
+        return out;
+      }
+      function getComfortMessages(emotionId, count = 3) {
+        const map = {
+          happy: [
+            "Nghe có vẻ bạn rất vui! Hãy tận hưởng khoảnh khắc.",
+            "Chia sẻ điều khiến bạn vui nhé.",
+            "Hãy trân trọng khoảnh khắc này.",
+          ],
+          sad: [
+            "Bạn có muốn chia sẻ điều khiến bạn buồn không?",
+            "Mình ở đây để lắng nghe.",
+            "Thử viết ra điều bạn đang cảm thấy.",
+          ],
+          angry: [
+            "Hít sâu 3 lần... và thở ra chậm.",
+            "Thử di chuyển nhẹ để xả năng lượng.",
+            "Viết điều khiến bạn bực ra giấy.",
+          ],
+          anxious: [
+            "Hít thở 4-4-6 sẽ giúp ổn định.",
+            "Tạm dừng 1 phút và cảm nhận cơ thể.",
+            "Viết 1 bước nhỏ để giải quyết.",
+          ],
+          lonely: [
+            "Bạn có thể nhắn tin cho ai đó.",
+            "Hãy thử một cuộc gọi video ngắn.",
+            "Tham gia nhóm hoặc hoạt động cộng đồng.",
+          ],
+        };
+        const generalMsgs = [
+          "Mình vẫn ở đây nếu bạn cần nhé 🌸",
+          "Không sao nếu chưa làm, bắt đầu khi bạn sẵn sàng 💛",
+          "Bạn xứng đáng được yêu thương 💖",
+          "Một bước nhỏ cũng là tiến bộ.",
+          "Thử hít thở chậm 5 lần.",
+        ];
+        const pool = (map[emotionId] || []).concat(generalMsgs);
+        return sampleRandom(pool, Math.min(count, pool.length));
+      }
+      function recommendTechnique(list) {
+        if (!list || list.length === 0) return "";
+
+        const t = list[Math.floor(Math.random() * list.length)];
+
+        const techniques = {
+          breathing:
+            "👉 Bài thở 4-7-8: hít 4s – giữ 7s – thở 8s. Giúp giảm căng thẳng nhanh.",
+          grounding:
+            "👉 Grounding 5-4-3-2-1: 5 thứ bạn thấy → 4 thứ bạn chạm → 3 thứ bạn nghe → 2 thứ bạn ngửi → 1 thứ bạn nếm.",
+          journal:
+            "👉 Viết 3 câu: 'Mình đang cảm thấy gì? Điều gì gây ra nó? Mình cần gì lúc này?'",
+          cbt_reframe:
+            "👉 Hãy hỏi: 'Suy nghĩ này có bằng chứng không? Có cách nhìn khác nhẹ nhàng hơn không?'",
+          "self-compassion":
+            "👉 Nhắc bản thân: 'Cảm xúc này là bình thường. Mình xứng đáng được yêu thương.'",
+          validation: "👉 Cảm xúc của bạn là hợp lý và được phép tồn tại.",
+          narrative:
+            "👉 Hãy thử kể lại câu chuyện theo góc nhìn của bạn, bạn sẽ thấy nó nhẹ hơn.",
+        };
+
+        return techniques[t] || "";
+      }
+
+      // Healthy AI (same improved logic)
+      let aiHistory = JSON.parse(
+        localStorage.getItem("healthy_ai_history_enhanced") || "[]"
+      );
+      function renderAIHistory() {
+        const chat = document.getElementById("healthyAIChat");
+        if (!chat) return;
+        chat.innerHTML = "";
+        aiHistory.forEach((m) => {
+          const d = document.createElement("div");
+          d.className = "healthyAIMessage " + m.sender;
+          d.textContent = m.text;
+          chat.appendChild(d);
+        });
+        chat.scrollTop = chat.scrollHeight;
+      }
+      document
+        .getElementById("healthyAIHeader")
+        .addEventListener("click", () => {
+          const body = document.getElementById("healthyAIBody");
+          body.style.display = body.style.display === "flex" ? "none" : "flex";
+          renderAIHistory();
+        });
+      // GỬI KHI BẤM NÚT "GỬI"
+      document.getElementById("healthyAISend").addEventListener("click", () => {
+        const t = document.getElementById("healthyAIInput");
+        const v = t.value.trim();
+        if (!v) return;
+
+        aiHistory.push({ sender: "user", text: v });
+        t.value = "";
+        renderAIHistory();
+        saveAIHistory();
+
+        setTimeout(() => {
+          const reply = simulateAIReply(v);
+          aiHistory.push({ sender: "ai", text: reply });
+          renderAIHistory();
+          saveAIHistory();
+        }, 300);
+      });
+
+      // GỬI KHI NHẤN ENTER
+      document
+        .getElementById("healthyAIInput")
+        .addEventListener("keydown", (e) => {
+          // Nếu bấm Enter mà KHÔNG giữ Shift → gửi
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault(); // Không xuống dòng
+            document.getElementById("healthyAISend").click(); // chạy sự kiện gửi
+          }
+          // Nếu Shift + Enter thì cho xuống dòng bình thường
+        });
+
+      function saveAIHistory() {
+        localStorage.setItem(
+          "healthy_ai_history_enhanced",
+          JSON.stringify(aiHistory)
+        );
+      }
+      function simulateAIReply(text) {
+        const q = text.toLowerCase();
+        const greetings = ["xin chào", "chào", "hello", "hi"];
+        if (greetings.some((k) => q.includes(k)))
+          return "Chào bạn! Mình là Healthy AI, rất vui được gặp bạn.";
+        const sadKeys = ["buồn", "chán", "mệt", "tuyệt vọng", "down"];
+        if (sadKeys.some((k) => q.includes(k))) {
+          const empath =
+            "Mình rất tiếc khi nghe bạn đang buồn. Mình ở đây với bạn. Hãy nghe một câu chuyện nhỏ để cùng nhẹ lòng nhé:\n\n";
+          const story =
+            cheerUpStories[Math.floor(Math.random() * cheerUpStories.length)];
+          return empath + story;
+        }
+        for (const item of HEALTHY_AI_QA) {
+          for (const kw of item.keywords) {
+            if (q.includes(kw)) return item.answer;
+          }
+        }
+        const fallbacks = [
+          "Mình chưa rõ lắm, nhưng bạn có thể thử một bài tập thở ngắn hoặc viết ra cảm xúc.",
+          "Bạn thử hít thở 4-7-8 và uống 1 ly nước nhé.",
+          "Nếu cảm xúc nặng nề kéo dài, cân nhắc nói chuyện với người tin tưởng hoặc chuyên gia.",
+        ];
+        return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+      }
+
+      // main rendering (characters/emotions/tasks) largely same as previous version but with auth gating where appropriate
+      function render() {
+        loadState();
+        renderCharacters();
+        renderAuthButtons();
+      }
+
+      function renderCharacters() {
+        loadState();
+        const AVATARS = ["🐱", "🐶", "🦊", "🐼", "🐵", "🦁", "🐻", "🐸"];
+        const COLORS = [
+          "#FFD6E0",
+          "#E6F7FF",
+          "#FFF4E6",
+          "#EAFDE6",
+          "#F0E6FF",
+          "#FFE6F0",
+          "#FFF1C9",
+          "#DFF7E1",
+        ];
+        let html = `<div class="grid"><div class="leftCol"><div class="card"><h3>1. Chọn nhân vật & phong cách</h3><div class="small">Chọn avatar, màu nền và đặt tên</div>`;
+        html += `<div class="avatar-list">`;
+        AVATARS.forEach((a, i) => {
+          html += `<div class="avatar ${
+            state.avatarIndex === i ? "selected" : ""
+          }" onclick="state.avatarIndex=${i};saveState();renderCharacters()">${a}</div>`;
+        });
+        html += `</div>`;
+        html += `<div class="color-row">`;
+        COLORS.forEach((c) => {
+          html += `<div class="color-swatch ${
+            state.color === c ? "selected" : ""
+          }" style="background:${c}" onclick="state.color='${c}';saveState();renderCharacters()"></div>`;
+        });
+        html += `</div>`;
+        html += `<div style="margin-top:12px"><input id="charName" class="task-input" placeholder="Tên nhân vật (không bắt buộc)" value="${escapeHtml(
+          state.name
+        )}" oninput="state.name=this.value;saveState()"></div>`;
+        html += `<div style="margin-top:12px" class="actions"><button class="btn-primary" onclick="startWithAuthCheck()">Bắt đầu</button></div>`;
+        html += `</div></div>`;
+
+        html += `<div class="rightCol"><div class="card stage"><div class="character" style="background:${
+          state.color
+        }">${
+          AVATARS[state.avatarIndex]
+        }</div><div class="item" id="previewItem"></div><div style="width:100%"><div class="actions"><button class="btn-ghost" onclick="resetAll()">Đặt lại</button></div></div></div></div></div>`;
+        document.getElementById("contentArea").innerHTML = html;
+        updateUI();
+      }
+
+      function startWithAuthCheck() {
+        loadState();
+        if (!state.loggedInUser) {
+          // show auth modal (login/register) before proceeding
+          openAuthModal("login");
+          return;
+        }
+        renderEmotions();
+      }
+
+      function renderEmotions() {
+        loadState();
+        let html = `<div class="card"><h3>2. Chọn trạng thái cảm xúc</h3><div class="small">Chọn cảm xúc phù hợp (bấm vào để xem nhiệm vụ)</div>`;
+        html += `<div class="emotions" style="margin-top:12px">`;
+        EMOTIONS.forEach((e) => {
+          const selectedClass = state.emotion === e.id ? "selected" : "";
+          html += `<div class="emotion ${selectedClass}" onclick="onEmotionClicked('${
+            e.id
+          }')">
+            <div style="font-size:28px">${e.emoji}</div>
+            <div style="display:flex;flex-direction:column">
+              <strong>${e.label}</strong>
+              <div class="small">${e.tasks[0]?.desc || ""}</div>
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+        html += `<div style="margin-top:14px" class="actions"><button class="btn-ghost" onclick="renderCharacters()">⬅️ Quay lại</button><button class="btn-primary" onclick="goToTask()">Tiếp tục ➡️</button></div></div>`;
+        document.getElementById("contentArea").innerHTML = html;
+        updateUI();
+      }
+
+      function onEmotionClicked(id) {
+        state.emotion = id;
+        state.tempTaskIndex = Math.floor(
+          Math.random() * EMOTIONS.find((e) => e.id === id).tasks.length
+        );
+        saveState();
+        goToTask();
+      }
+      function goToTask() {
+        renderTask();
+      }
+
+      let countdownInterval = null;
+      let remaining = 0;
+      function renderTask() {
+        loadState();
+        if (!state.emotion) {
+          document.getElementById(
+            "contentArea"
+          ).innerHTML = `<div class="card">Bạn chưa chọn cảm xúc. <div class="actions"><button class="btn-ghost" onclick="renderEmotions()">⬅️ Quay lại</button></div></div>`;
+          return;
+        }
+        const e = EMOTIONS.find((x) => x.id === state.emotion);
+        if (
+          typeof state.tempTaskIndex === "undefined" ||
+          state.tempEmotionId !== e.id
+        ) {
+          state.tempTaskIndex = Math.floor(Math.random() * e.tasks.length);
+          state.tempEmotionId = e.id;
+          saveState();
+        }
+        const AVATARS = ["🐱", "🐶", "🦊", "🐼", "🐵", "🦁", "🐻", "🐸"];
+        const item = e.items[Math.floor(Math.random() * e.items.length)];
+        const task = e.tasks[state.tempTaskIndex || 0];
+
+        let html = `<div class="grid"><div class="leftCol"><div class="card stage"><div class="character" style="background:${
+          state.color
+        }">${AVATARS[state.avatarIndex]}</div>`;
+        html += `<div class="item">${item}</div><div style="width:100%"><div><strong>Nhiệm vụ:</strong> ${escapeHtml(
+          task.desc
+        )}</div>`;
+
+        if (
+          task.type === "timer" ||
+          task.type === "audio" ||
+          task.type === "active"
+        ) {
+          remaining = task.secs || 30;
+          html += `<div style="margin-top:10px" id="timerWrap"><div class="small">Thời gian: <span id="timerDisplay">${formatTime(
+            remaining
+          )}</span></div><div class="actions"><button class="btn-primary" id="startBtn">Bắt đầu</button><button class="btn-ghost" id="completeBtn" disabled>Xác nhận</button></div></div>`;
+        } else if (
+          ["text", "creative", "action", "share", "call"].includes(task.type)
+        ) {
+          html += `<textarea id="taskText" class="task-input" placeholder="${escapeHtml(
+            task.placeholder || "Ghi ở đây..."
+          )}"></textarea><div class="actions"><button class="btn-primary" id="submitBtn">Hoàn thành</button></div>`;
+        } else {
+          html += `<div class="actions"><button class="btn-primary" id="quickComplete">Hoàn thành</button></div>`;
+        }
+        html += `</div></div></div>`;
+
+        const suggestions = getComfortMessages(e.id, 3);
+        const suggestionsHtml = suggestions
+          .map((s) => `<div class="small">• ${escapeHtml(s)}</div>`)
+          .join("");
+        html += `<div class="rightCol"><div class="card"><h4>Healthy AI — Gợi ý</h4><div style="margin-top:8px" id="aiTip">${suggestionsHtml}</div><div style="margin-top:12px"><strong>Điểm nhiệm vụ:</strong> ${task.points} đ</div>`;
+        html += `<div style="margin-top:12px" class="actions"><button class="btn-ghost" onclick="renderEmotions()">⬅️ Chọn cảm xúc khác</button><button class="btn-primary" onclick="renderStats()">Xem thống kê ➡️</button></div></div></div></div>`;
+
+        document.getElementById("contentArea").innerHTML = html;
+
+        if (
+          task.type === "timer" ||
+          task.type === "audio" ||
+          task.type === "active"
+        ) {
+          document.getElementById("startBtn").onclick = () =>
+            startCountdown(task);
+          document.getElementById("completeBtn").onclick = () =>
+            completeTask(task);
+        } else if (
+          ["text", "creative", "action", "share", "call"].includes(task.type)
+        ) {
+          document.getElementById("submitBtn").onclick = () =>
+            completeTaskFromInput(task);
+        } else {
+          document.getElementById("quickComplete").onclick = () =>
+            completeTask(task);
+        }
+        updateUI();
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+      function startCountdown(task) {
+        const startBtn = document.getElementById("startBtn");
+        const completeBtn = document.getElementById("completeBtn");
+        startBtn.disabled = true;
+        completeBtn.disabled = true;
+        clearInterval(countdownInterval);
+        countdownInterval = setInterval(() => {
+          remaining--;
+          if (document.getElementById("timerDisplay"))
+            document.getElementById("timerDisplay").innerText =
+              formatTime(remaining);
+          if (remaining <= 0) {
+            clearInterval(countdownInterval);
+            completeBtn.disabled = false;
+            startBtn.disabled = false;
+          }
+        }, 1000);
+      }
+
+      function isSpamInput(txt) {
+        if (!txt) return true;
+        const trimmed = txt.trim();
+        if (trimmed.length < 3) return true;
+        const counts = {};
+        for (const ch of trimmed) counts[ch] = (counts[ch] || 0) + 1;
+        const maxCount = Math.max(...Object.values(counts));
+        if (maxCount / trimmed.length > 0.7) return true;
+        if (Object.keys(counts).length <= 1) return true;
+        if (/^[\s\W_]+$/.test(trimmed)) return true;
+        return false;
+      }
+      function showSpamWarning() {
+        const el = document.getElementById("spamWarning");
+        el.style.display = "block";
+        setTimeout(() => {
+          el.style.display = "none";
+        }, 2500);
+      }
+
+      function completeTask(task) {
+        // require login
+        if (!state.loggedInUser) {
+          openAuthModal("login");
+          return;
+        }
+        const entry = {
+          ts: Date.now(),
+          emotion: state.emotion,
+          emotionLabel: EMOTIONS.find((e) => e.id === state.emotion).label,
+          taskDesc: task.desc,
+          completed: true,
+          points: task.points,
+          user: state.loggedInUser,
+        };
+        state.history.push(entry);
+        state.score += task.points;
+        saveState();
+        alert("Hoàn thành! +" + task.points + " điểm");
+        openEmotionOverlay();
+        state.tempTaskIndex = Math.floor(
+          Math.random() *
+            EMOTIONS.find((e) => e.id === state.emotion).tasks.length
+        );
+        saveState();
+      }
+
+      function completeTaskFromInput(task) {
+        if (!state.loggedInUser) {
+          openAuthModal("login");
+          return;
+        }
+        const txt = document.getElementById("taskText").value || "";
+        if (!txt.trim()) {
+          alert("Vui lòng nhập nội dung nhiệm vụ.");
+          return;
+        }
+        if (isSpamInput(txt)) {
+          showSpamWarning();
+          return;
+        }
+        const entry = {
+          ts: Date.now(),
+          emotion: state.emotion,
+          emotionLabel: EMOTIONS.find((e) => e.id === state.emotion).label,
+          taskDesc: task.desc + " — " + txt.trim(),
+          completed: true,
+          points: task.points,
+          user: state.loggedInUser,
+        };
+        state.history.push(entry);
+        state.score += task.points;
+        saveState();
+        alert("Hoàn thành! +" + task.points + " điểm");
+        openEmotionOverlay();
+        state.tempTaskIndex = Math.floor(
+          Math.random() *
+            EMOTIONS.find((e) => e.id === state.emotion).tasks.length
+        );
+        saveState();
+      }
+
+      function openEmotionOverlay() {
+        const overlay = document.getElementById("emotionOverlay");
+        const list = document.getElementById("overlayEmotionList");
+        list.innerHTML = "";
+        EMOTIONS.forEach((e) => {
+          const div = document.createElement("div");
+          div.className =
+            "emotion " + (state.emotion === e.id ? "selected" : "");
+          div.style.cursor = "pointer";
+          div.innerHTML = `<div style="font-size:28px">${
+            e.emoji
+          }</div><div style="display:flex;flex-direction:column"><strong>${
+            e.label
+          }</strong><div class="small">${e.tasks[0]?.desc || ""}</div></div>`;
+          div.onclick = () => {
+            state.emotion = e.id;
+            state.tempTaskIndex = Math.floor(Math.random() * e.tasks.length);
+            saveState();
+            closeEmotionOverlay();
+            renderTask();
+          };
+          list.appendChild(div);
+        });
+        overlay.style.display = "flex";
+      }
+      function closeEmotionOverlay(evt) {
+        document.getElementById("emotionOverlay").style.display = "none";
+      }
+
+      // Stats & CSV
+      let chartInstance = null;
+      function renderStats() {
+        loadState();
+        if (!state.loggedInUser) {
+          openAuthModal("login");
+          return;
+        }
+        let html = `<div class="card"><div class="header-stats"><div><h3>4. Thống kê & Xuất dữ liệu</h3><div class="small">Tổng điểm: <strong id="statScore">${state.score}</strong></div></div>`;
+        html += `<div style="text-align:right"><button class="btn-primary" id="exportCsv">Xuất CSV</button><button class="btn-ghost" id="clearHistory" style="margin-left:8px">Xóa lịch sử</button></div></div>`;
+        html += `<div class="stats-grid" style="margin-top:12px"><div class="card chart-wrap"><canvas id="emotionChart"></canvas></div><div class="card" style="padding:12px">`;
+        html += `<h4>Tiến trình</h4><div class="small">Số lần mỗi cảm xúc được hoàn thành</div><div id="statCounts" style="margin-top:10px"></div>`;
+        html += `</div></div>`;
+        html += `<div style="margin-top:12px"><h4>Lịch sử</h4><table class="table"><thead><tr><th>Thời gian</th><th>Cảm xúc</th><th>Nhiệm vụ</th><th>Điểm</th><th>Người dùng</th></tr></thead><tbody>`;
+        state.history
+          .slice()
+          .reverse()
+          .forEach((h) => {
+            html += `<tr><td>${new Date(
+              h.ts
+            ).toLocaleString()}</td><td>${escapeHtml(
+              h.emotionLabel
+            )}</td><td>${escapeHtml(h.taskDesc)}</td><td>${
+              h.points
+            }</td><td>${escapeHtml(h.user || "")}</td></tr>`;
+          });
+        html += `</tbody></table></div>`;
+        html += `<div class="actions" style="margin-top:12px"><button class="btn-ghost" onclick="renderTask()">⬅️ Quay lại</button></div></div>`;
+        document.getElementById("contentArea").innerHTML = html;
+
+        renderStatsChart();
+        document.getElementById("exportCsv").onclick = exportCSV;
+        document.getElementById("clearHistory").onclick = () => {
+          if (confirm("Xóa toàn bộ lịch sử? (dành cho tất cả người dùng)")) {
+            state.history = [];
+            state.score = 0;
+            saveState();
+            renderStats();
+          }
+        };
+        updateUI();
+      }
+
+      function renderStatsChart() {
+        const counts = {};
+        EMOTIONS.forEach((e) => (counts[e.id] = 0));
+        state.history.forEach((h) => {
+          if (h.completed) counts[h.emotion] = (counts[h.emotion] || 0) + 1;
+        });
+        const labels = EMOTIONS.map((e) => e.label);
+        const data = EMOTIONS.map((e) => counts[e.id] || 0);
+        const ctx = document.getElementById("emotionChart").getContext("2d");
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Số lần hoàn thành",
+                data,
+                backgroundColor: EMOTIONS.map(
+                  (_, i) =>
+                    [
+                      "#60a5fa",
+                      "#fca5a5",
+                      "#fbbf24",
+                      "#34d399",
+                      "#f472b6",
+                      "#c084fc",
+                      "#93c5fd",
+                    ][i % 7]
+                ),
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, precision: 0 } },
+          },
+        });
+        const statCounts = document.getElementById("statCounts");
+        statCounts.innerHTML = "";
+        EMOTIONS.forEach((e) => {
+          const div = document.createElement("div");
+          div.innerHTML = `<strong>${e.label}:</strong> ${counts[e.id] || 0}`;
+          statCounts.appendChild(div);
+        });
+      }
+
+      function exportCSV() {
+        if (state.history.length === 0) {
+          alert("Chưa có dữ liệu để xuất.");
+          return;
+        }
+        const header = [
+          "timestamp",
+          "emotion",
+          "emotionLabel",
+          "taskDesc",
+          "completed",
+          "points",
+          "user",
+        ];
+        const rows = state.history.map((h) =>
+          [
+            new Date(h.ts).toISOString(),
+            h.emotion,
+            h.emotionLabel,
+            '"' + (h.taskDesc || "").replace(/"/g, '""') + '"',
+            h.completed,
+            h.points,
+            h.user || "",
+          ].join(",")
+        );
+        const csv = [header.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feelwell_history.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function resetAll() {
+        if (confirm("Đặt lại toàn bộ?")) {
+          localStorage.removeItem(stateKey);
+          state = {
+            avatarIndex: 0,
+            color: "#FFD6E0",
+            name: "",
+            emotion: null,
+            history: [],
+            score: 0,
+            loggedInUser: null,
+          };
+          render();
+        }
+      }
+
+      // small helpers
+      function loadState() {
+        const s = localStorage.getItem(stateKey);
+        if (s) state = Object.assign(state, JSON.parse(s));
+      }
+      function saveState() {
+        localStorage.setItem(stateKey, JSON.stringify(state));
+        updateUI();
+      }
+
+      // init
+      loadState();
+      render();
+      renderAuthButtons();
+
+      // expose for console
+      window.render = render;
+      window.openAuthModal = openAuthModal;
+    </script>
+  </body>
+</html>
